@@ -15258,7 +15258,7 @@ var currentHost = initialHostFromEnv();
 // package.json
 var package_default = {
   name: "wozcode",
-  version: "0.3.92",
+  version: "0.3.93",
   description: "WOZCODE enhanced coding tools \u2014 smart search, batch editing, SQL introspection, and cost-optimized subagent delegation",
   homepage: "https://wozcode.com",
   type: "module",
@@ -15276,6 +15276,7 @@ var package_default = {
     "build:codex:prod": "tsc && node dist/plugin/codex/build-plugin-codex.js",
     "build:copilot": "tsc && node dist/plugin/copilot/build-plugin-copilot.js --no-obfuscate",
     "build:copilot:prod": "tsc && node dist/plugin/copilot/build-plugin-copilot.js",
+    "build:browser": "tsc && node dist/plugin/browser/build-browser-skill.js --no-obfuscate",
     "build:plugins": "npm run build:claude:all && npm run build:codex && npm run build:copilot",
     "build:plugins:prod": "npm run build:claude:all:prod && npm run build:codex:prod && npm run build:copilot:prod",
     "build:desktop:css": "npx @tailwindcss/cli -i src/desktop/webview/input.css -o src/desktop/webview/styles.css",
@@ -15416,6 +15417,8 @@ var CODRIVE_SCRIPT_KEY = "codrive";
 var CODRIVE_SCRIPT_NAME = nodeLauncherBundleName(CODRIVE_SCRIPT_KEY);
 var RECALL_CLI_SCRIPT_KEY = "recall";
 var RECALL_CLI_SCRIPT_NAME = `${RECALL_CLI_SCRIPT_KEY}.js`;
+var DECISION_MAP_CLI_SCRIPT_KEY = "decision-map";
+var DECISION_MAP_CLI_SCRIPT_NAME = `${DECISION_MAP_CLI_SCRIPT_KEY}.js`;
 var WOZCODE_CLI_WRAPPER_NAME = WOZCODE_CLI_NAME;
 var CLAUDE_TUI_CLI_SCRIPT_KEY = "claude-tui-cli";
 var CLAUDE_TUI_CLI_SCRIPT_NAME = nodeLauncherBundleName(CLAUDE_TUI_CLI_SCRIPT_KEY);
@@ -15629,6 +15632,9 @@ var DEV_ENV_KEY = ["WOZ", "INTERNAL", "KEY"].join("_");
 var SUBSCRIPTION_CACHE_TTL_IN_MS = 5 * 60 * 1e3;
 var AUTH_CHECK_FAIL_CLOSED_GRACE_IN_MS = 60 * 1e3;
 var VALIDATION_FAILURE_COOLDOWN_IN_MS = 15 * 1e3;
+
+// src/common/console-protocol-guard.ts
+var import_util3 = require("util");
 
 // src/common/guarded-claude-spawner.ts
 var import_child_process2 = require("child_process");
@@ -16967,7 +16973,7 @@ var import_fs6 = require("fs");
 var import_promises7 = require("fs/promises");
 var import_path8 = require("path");
 var import_child_process5 = require("child_process");
-var import_util3 = require("util");
+var import_util4 = require("util");
 var import_child_process6 = require("child_process");
 var import_path9 = require("path");
 var import_promises8 = require("fs/promises");
@@ -26216,7 +26222,7 @@ function mx() {
 }
 var lx = mx();
 var qG = DG(wZ(), 1);
-var Og = (0, import_util3.promisify)(import_child_process5.execFile);
+var Og = (0, import_util4.promisify)(import_child_process5.execFile);
 var AX = Buffer.from('{"type":"attribution-snapshot"');
 var Pg = Buffer.from('{"type":"system"');
 var nQ = 10;

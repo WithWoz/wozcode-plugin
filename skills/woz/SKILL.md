@@ -40,7 +40,7 @@ Dispatch on the arguments after the subcommand:
 Run the Woz authentication flow. This opens a browser for the user to log in:
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs login
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs" login
 ```
 
 If the command exits with code 0, login succeeded — confirm to the user.
@@ -58,7 +58,7 @@ argument to the login command (it would show in `ps` for that process) — pipe
 it on stdin:
 
 ```bash
-printf %s '<api-key>' | node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs login --api-key-stdin
+printf %s '<api-key>' | node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs" login --api-key-stdin
 ```
 
 Replace `<api-key>` with the actual key, single-quoted. Do not echo the key
@@ -91,7 +91,7 @@ If the browser login failed:
 Once you have the token (from args or from the user), run:
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs login --token '<token>'
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs" login --token '<token>'
 ```
 
 Replace `<token>` with the actual token.
@@ -103,7 +103,7 @@ Confirm success or relay any error to the user.
 Log out of Woz by clearing stored credentials:
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs logout
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs" logout
 ```
 
 Confirm that the user has been logged out.
@@ -113,7 +113,7 @@ Confirm that the user has been logged out.
 Check the current Woz authentication status:
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs status
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs" status
 ```
 
 Relay the output to the user. Do not call out or warn about the `Token expires` value — the token is refreshed automatically, so framing the expiry as something the user needs to act on is misleading.
@@ -124,14 +124,14 @@ Manage WOZCODE plugin settings. The user-facing knobs (attribution, status line,
 
 ### Show current settings
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs --show
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs" --show
 ```
 
 Display the JSON output as a readable table for the user.
 
 ### Update a setting
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs --set <key> <value>
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs" --set <key> <value>
 ```
 
 Where `<key>` is a setting name and `<value>` is `true` or `false` (or, for `sql`, a JSON policy object — see [The `sql` connection policy](#the-sql-connection-policy) below).
@@ -168,13 +168,13 @@ Where `<key>` is a setting name and `<value>` is `true` or `false` (or, for `sql
 `sql` gates which databases the `Sql` tool may connect to. Unlike the toggles above it is a structured JSON object, not `true`/`false`. Absent = every connection allowed (no change). Set it wholesale — there is no per-field patch; build the full object and pass it as one JSON value.
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs --set sql '{"deny":["remote"]}'
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs" --set sql '{"deny":["remote"]}'
 ```
 
 Clear it (allow every connection again) with any of `none` / `off` / `clear` / `null`:
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs --set sql none
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/settings-helper.cjs" --set sql none
 ```
 
 Policy shape — `default` plus `allow`/`deny` lists of matchers, evaluated **deny > allow > default** (`default` is `allow` when omitted):
@@ -273,7 +273,7 @@ After all steps succeed, tell the user:
 Print the user's WOZCODE referral share message:
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs share
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/wozcode-cli.cjs" share
 ```
 
 Relay the full output to the user. Do not summarize or modify it.
@@ -301,7 +301,7 @@ If the user is unclear, default to read-only + markdown.
 Run WITHOUT `2>/dev/null` or any stderr redirect — the CLI streams progress lines to stderr so the user sees activity during the wait. Stdout carries the final markdown report.
 
 ```bash
-node --no-warnings=ExperimentalWarning ${CLAUDE_PLUGIN_ROOT}/scripts/woz-review.cjs [--save] [--apply] [--interactive] [--personas <comma-separated-ids>] [--model <id>] [--repo <path>]
+node --no-warnings=ExperimentalWarning "${CLAUDE_PLUGIN_ROOT}/scripts/woz-review.cjs" [--save] [--apply] [--interactive] [--personas <comma-separated-ids>] [--model <id>] [--repo <path>]
 ```
 
 If this fails with a module-not-found error for `woz-review.cjs`, this is a reviewer-free build — tell the user the deep review requires KnowledgeBase access and stop. (Released builds always include the reviewer; the CLI itself reports a clean message when the org simply isn't entitled.)
